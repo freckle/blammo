@@ -1,15 +1,15 @@
 cabal-version: 1.18
 
--- This file has been generated from package.yaml by hpack version 0.39.1.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
 name:           Blammo
-version:        2.1.4.0
+version:        2.1.4.1
 synopsis:       Batteries-included Structured Logging library
 description:    Please see README.md
 category:       Logging
-homepage:       https://github.com/freckle/blammo#readme
+homepage:       https://github.com/freckle/blammo/tree/main/Blammo#readme
 bug-reports:    https://github.com/freckle/blammo/issues
 maintainer:     Freckle Education
 license:        MIT
