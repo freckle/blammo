@@ -25,9 +25,6 @@
 --
 -- - @TERM@: if present and the value @dumb@, behave as if @LOG_COLOR=never@.
 --
--- - @GITHUB_ACTIONS@: if present and the value @true@, adjust some colors for
---   better behavior on GitHub Actions.
---
 -- This module is meant to be imported @qualified@.
 --
 -- @
@@ -58,7 +55,6 @@ module Blammo.Logging.LogSettings.Env
 import Prelude
 
 import Blammo.Logging.LogSettings
-import Blammo.Logging.Terminal.Doc
 import Data.Bifunctor (first)
 import Data.Bool (bool)
 import Data.Semigroup (Endo (..))
@@ -88,7 +84,6 @@ parserWith defaults =
       , endoVar readLogFormat setLogSettingsFormat "LOG_FORMAT"
       , endoSwitch (setLogSettingsColor LogColorNever) "NO_COLOR"
       , endoOn "dumb" (setLogSettingsColor LogColorNever) "TERM"
-      , endoOn "true" (setLogSettingsColors annToAnsiGHA) "GITHUB_ACTIONS"
       ]
 
 endoVar
@@ -121,29 +116,3 @@ endoWhen
   -> Bool
   -> Endo a
 endoWhen f = bool mempty (Endo f)
-
--- |
---
--- GitHub Actions doesn't support 'faint' (such content just appears white). But
--- if you use gray (@'colorDull' 'White'@), it looks like 'faint' should. But
--- one shouldn't just use gray all the time because that won't look right /not/
--- in GitHub Actions.
---
--- We can help by automatically substituting gray for 'faint', only in the
--- GitHub Actions environment. We take on this extra complexity because:
---
--- 1. It's trivial and zero dependency
--- 2. It's lower complexity overall to do here, vs from the outside
--- 3. GitHub Actions is a very common logging environment, and
--- 4. I suspect we'll encounter more cases where GitHub Actions can be improved
---    though such means, increasing its usefulness
---
--- __NOTE__: for now, you can ignore all that. @prettyprinter-ansi-terminal@
--- doesn't actually support 'faint' yet:
---
--- <https://github.com/quchen/prettyprinter/pull/224>
---
--- So our normal 'annToAnsi' is already using gray always (and it just looks
--- bad) and this function uses it as-is for now.
-annToAnsiGHA :: Ann -> AnsiStyle
-annToAnsiGHA = annToAnsi

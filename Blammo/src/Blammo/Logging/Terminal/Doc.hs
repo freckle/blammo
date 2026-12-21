@@ -43,13 +43,8 @@ data Ann
 
 annToAnsi :: Ann -> AnsiStyle
 annToAnsi = \case
-  AnnTimestamp -> colorDull White -- TODO: faint, once supported
-  AnnByLevel l -> case l of
-    LevelDebug -> colorDull White -- TODO: faint, once supported
-    LevelInfo -> colorDull Green
-    LevelWarn -> colorDull Yellow
-    LevelError -> colorDull Red
-    LevelOther _ -> colorDull Blue
+  AnnTimestamp -> colorDull White
+  AnnByLevel l -> levelToAnsi l
   AnnKey -> colorDull Cyan
   AnnValue -> colorDull Magenta
   AnnString -> colorDull Green
@@ -58,6 +53,14 @@ annToAnsi = \case
   AnnNull -> colorDull Black
   AnnPunctuation -> colorDull Black
   AnnAnsi style -> style
+
+levelToAnsi :: LogLevel -> AnsiStyle
+levelToAnsi = \case
+  LevelDebug -> colorDull White
+  LevelInfo -> colorDull Green
+  LevelWarn -> colorDull Yellow
+  LevelError -> colorDull Red
+  LevelOther _ -> colorDull Blue
 
 data RenderSettings = RenderSettings
   { rsUseColor :: Bool
