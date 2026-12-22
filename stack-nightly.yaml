@@ -1,8 +1,21 @@
-resolver: nightly-2025-03-24
+resolver: nightly-2026-12-19
 
-allow-newer: true
-allow-newer-deps:
-  - monad-logger-aeson
+extra-deps:
+  - fast-logger-3.2.9
+  - lifted-base-0.2.3.12
+  - monad-control-1.0.3.1
+  - monad-logger-0.3.42
+  - monad-logger-aeson-0.4.1.6
+  - transformers-compat-0.7.2
+
+  # Blammo-wai
+  - http-semantics-0.4.2
+  - http2-5.4.14
+  - memory-0.18.0
+  - network-control-0.1.7
+  - wai-extra-3.1.18
+  - warp-3.4.22
+  - yesod-core-1.7.0.0
 
 packages:
   - Blammo

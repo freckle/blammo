@@ -1,15 +1,15 @@
 cabal-version: 1.18
 
--- This file has been generated from package.yaml by hpack version 0.38.1.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
 name:           Blammo-wai
-version:        0.0.0.2
+version:        0.0.0.3
 synopsis:       Using Blammo with WAI
 description:    Please see README.md
 category:       Logging, Web
-homepage:       https://github.com/freckle/blammo#readme
+homepage:       https://github.com/freckle/blammo/tree/main/Blammo-wai#readme
 bug-reports:    https://github.com/freckle/blammo/issues
 maintainer:     Freckle Education
 license:        MIT
